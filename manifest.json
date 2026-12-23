@@ -1,0 +1,56 @@
+{
+  "manifest_version": 3,
+  "name": "Autonomous Amazon Data & Image Extractor",
+  "version": "1.0.0",
+  "description": "Bulk Amazon ASIN product data and HD image scraper with anti-bot scroll simulation and CSV export.",
+  "permissions": [
+    "storage",
+    "tabs",
+    "scripting",
+    "windows",
+    "activeTab"
+  ],
+  "host_permissions": [
+    "https://*.amazon.com/*",
+    "https://*.amazon.in/*",
+    "https://*.amazon.co.uk/*",
+    "https://*.amazon.de/*",
+    "https://*.amazon.fr/*",
+    "https://*.amazon.ca/*",
+    "https://*.amazon.co.jp/*",
+    "https://*.amazon.com.au/*",
+    "https://*.amazon.es/*",
+    "https://*.amazon.it/*"
+  ],
+  "background": {
+    "service_worker": "background.js"
+  },
+  "action": {
+    "default_popup": "popup.html",
+    "default_icon": {
+      "16": "icon.png",
+      "48": "icon.png",
+      "128": "icon.png"
+    }
+  },
+  "content_scripts": [
+    {
+      "matches": [
+        "https://*.amazon.com/*",
+        "https://*.amazon.in/*",
+        "https://*.amazon.co.uk/*",
+        "https://*.amazon.de/*",
+        "https://*.amazon.fr/*",
+        "https://*.amazon.ca/*",
+        "https://*.amazon.co.jp/*",
+        "https://*.amazon.com.au/*",
+        "https://*.amazon.es/*",
+        "https://*.amazon.it/*"
+      ],
+      "js": [
+        "content.js"
+      ],
+      "run_at": "document_idle"
+    }
+  ]
+}
